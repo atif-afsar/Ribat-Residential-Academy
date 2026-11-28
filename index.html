@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" class="is-loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ribat Residential Academy — A Residential Unit of Gravity</title>
+    <meta
+      name="description"
+      content="India's best residential program for JEE & NEET. Ribat Residential Academy, a residential unit of Gravity — 4-year, 2-year and 1-year programs, schooling at ACN International School, built on Taleem and Tarbiyah."
+    />
+    <meta name="theme-color" content="#0B3D2A" />
+    <link rel="preload" as="image" href="/images/aspire-800.webp" type="image/webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B3D2A'/%3E%3Cpath d='M14 52V30C14 19 23 13 32 7C41 13 50 19 50 30V52' fill='none' stroke='%23F4F4F6' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M32 14L34 19L39 21L34 23L32 28L30 23L25 21L30 19Z' fill='%23DCF26B'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='Arial,sans-serif' font-weight='bold' font-size='22' fill='%23F4F4F6'%3ER%3C/text%3E%3C/svg%3E"
+    />
+    <script>
+      try { if (sessionStorage.getItem('ribat-seen')) document.documentElement.classList.add('ld-quick'); } catch (e) {}
+    </script>
+    <style>
+      html.is-loading, html.is-loading body { overflow: hidden; }
+      #loader {
+        position: fixed; inset: 0; z-index: 100;
+        display: grid; place-items: center;
+        background: radial-gradient(120% 90% at 50% 40%, #0f4a33 0%, #0b3d2a 55%, #072b1d 100%);
+        color: #fff;
+        clip-path: inset(0 0 0 0);
+        transition: clip-path 0.95s cubic-bezier(0.76, 0, 0.24, 1);
+        font-family: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      #loader.done { clip-path: inset(0 0 100% 0); pointer-events: none; }
+      .ld-inner {
+        display: flex; flex-direction: column; align-items: center;
+        transition: opacity 0.45s ease, transform 0.7s cubic-bezier(0.76, 0, 0.24, 1);
+      }
+      #loader.done .ld-inner { opacity: 0; transform: translateY(-36px); }
+      .ld-crest { width: 76px; height: 82px; overflow: visible; }
+      .ld-crest * { transform-box: fill-box; transform-origin: center; }
+      .ld-arch { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ld-draw 1.15s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards; }
+      .ld-r { opacity: 0; transform: translateY(4px); animation: ld-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.7s forwards; }
+      .ld-star { opacity: 0; transform: scale(0) rotate(-120deg); animation: ld-pop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 0.95s forwards; }
+      .ld-wing { opacity: 0; transform: translateY(5px); animation: ld-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards; }
+      .ld-word {
+        margin-top: 26px; font-size: 26px; font-weight: 600; line-height: 1;
+        letter-spacing: 0.75em; padding-left: 0.75em; opacity: 0;
+        animation: ld-track 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+      }
+      .ld-sub {
+        margin-top: 10px; font-family: "Inter", system-ui, sans-serif; font-size: 10px; font-weight: 600;
+        letter-spacing: 0.3em; padding-left: 0.3em; text-transform: uppercase; color: #e8c98f;
+        opacity: 0; animation: ld-fade 0.8s ease 1.05s forwards;
+      }
+      .ld-bar { position: relative; margin-top: 30px; width: 132px; height: 1px; background: rgba(255,255,255,0.14); overflow: hidden; opacity: 0; animation: ld-fade 0.5s ease 0.4s forwards; }
+      .ld-bar i { position: absolute; inset: 0; background: linear-gradient(90deg, #e8c98f, #dcf26b); transform-origin: left; transform: scaleX(0); animation: ld-progress 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards; }
+      #loader.complete .ld-bar i { transform: scaleX(1); animation: none; transition: transform 0.3s ease-out; }
+      @keyframes ld-draw { to { stroke-dashoffset: 0; } }
+      @keyframes ld-rise { to { opacity: 1; transform: translateY(0); } }
+      @keyframes ld-pop { to { opacity: 1; transform: scale(1) rotate(0deg); } }
+      @keyframes ld-fade { to { opacity: 1; } }
+      @keyframes ld-track { to { opacity: 1; letter-spacing: 0.34em; padding-left: 0.34em; } }
+      @keyframes ld-progress { to { transform: scaleX(0.82); } }
+      html.ld-quick #loader *, html.ld-quick #loader *::before { animation-duration: 0.45s !important; animation-delay: 0s !important; }
+      @media (prefers-reduced-motion: reduce) {
+        #loader *, #loader { animation-duration: 0.01s !important; animation-delay: 0s !important; transition-duration: 0.2s !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="loader" role="status" aria-label="Loading Ribat Residential Academy">
+      <div class="ld-inner">
+        <svg class="ld-crest" viewBox="0 0 80 86" fill="none" aria-hidden="true" shape-rendering="geometricPrecision">
+          <path class="ld-arch" pathLength="1" d="M14 62V35C14 21 25 14 40 5C55 14 66 21 66 35V62" stroke="#FEFDF9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+          <g class="ld-r">
+            <path d="M29 33H43.5C49.5 33 53 36.4 53 41.2C53 45.2 50.2 48.2 45.8 49.1L54 59H47.6L40.3 49.6H35.5V59H29.8V35.5L29 33Z" fill="#FEFDF9" />
+            <path d="M35.5 37.8V45.2H42.6C45.7 45.2 47.3 43.7 47.3 41.5C47.3 39.2 45.7 37.8 42.6 37.8H35.5Z" fill="#0B3D2A" />
+          </g>
+          <path class="ld-star" d="M40 14.5C40.9 18.8 43.2 21.1 47.5 22C43.2 22.9 40.9 25.2 40 29.5C39.1 25.2 36.8 22.9 32.5 22C36.8 21.1 39.1 18.8 40 14.5Z" fill="#E8C98F" />
+          <g class="ld-wing" fill="#E8C98F">
+            <path d="M11 69.5C22 65.5 32 66.5 39.5 74.5C31 70 21 69.5 9.5 73.5L11 69.5Z" />
+            <path d="M69 69.5C58 65.5 48 66.5 40.5 74.5C49 70 59 69.5 70.5 73.5L69 69.5Z" />
+            <path d="M13 64.5C23 61.2 32.5 62.5 39.5 69.8C32 65.2 22.5 64.5 11.5 68L13 64.5Z" />
+            <path d="M67 64.5C57 61.2 47.5 62.5 40.5 69.8C48 65.2 57.5 64.5 68.5 68L67 64.5Z" />
+          </g>
+        </svg>
+        <div class="ld-word">RIBAT</div>
+        <div class="ld-sub">Residential Academy</div>
+        <div class="ld-bar"><i></i></div>
+      </div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

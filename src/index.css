@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --color-page: #f4f4f6;
+  --color-surface: #ffffff;
+  --color-soft: #ebebef;
+  --color-line: #e1e1e6;
+  --color-ink: #121413;
+  --color-muted: #555b58;
+  --color-ghost: #a4a8a6;
+  --color-faint: #c9cbcf;
+
+  --color-emerald: #0b3d2a;
+  --color-emerald-deep: #062a1c;
+  --color-emerald-soft: #14583d;
+  --color-maroon: #8e1b1d;
+  --color-maroon-deep: #6a1214;
+  --color-lime: #dcf26b;
+  --color-gold: #e8c98f;
+  --color-cream: #f6efe1;
+  --color-sky: #3d5afe;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Inter Tight", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-marquee-reverse: marquee-reverse var(--marquee-duration, 40s) linear infinite;
+
+  @keyframes marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  @keyframes marquee-reverse {
+    from { transform: translate3d(-50%, 0, 0); }
+    to { transform: translate3d(0, 0, 0); }
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background: var(--color-page);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv11", "ss01";
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: var(--color-page);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+}
+
+/* Lenis: base styles come from lenis/dist/lenis.css */
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+@utility display {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* ---- Compositor-only loops (transform/opacity): zero main-thread cost ---- */
+@keyframes float-y {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+}
+@keyframes drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, 5px, 0) rotate(-8deg); }
+}
+@keyframes drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -5px, 0) rotate(8deg); }
+}
+@keyframes breathe {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.06); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.loop-float { animation: float-y 3.4s ease-in-out infinite; }
+.loop-drift { animation: drift-a 4s ease-in-out infinite; }
+.loop-drift-alt { animation: drift-b 5s ease-in-out infinite; }
+.loop-breathe { animation: breathe 4s ease-in-out infinite; }
+.loop-twinkle { animation: twinkle 3s ease-in-out infinite; }
+.loop-spin { animation: spin-slow 30s linear infinite; }
+
+/* Loops pause while their section is off screen (see usePauseOffscreenLoops) */
+[data-offscreen] .loop-float,
+[data-offscreen] .loop-drift,
+[data-offscreen] .loop-drift-alt,
+[data-offscreen] .loop-breathe,
+[data-offscreen] .loop-twinkle,
+[data-offscreen] .loop-spin,
+[data-offscreen] .animate-ping {
+  animation: none;
+}
+
+/* Pause marquees while off screen (set by Marquee's IntersectionObserver) */
+.marquee-paused .animate-marquee,
+.marquee-paused .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .loop-float,
+  .loop-drift,
+  .loop-drift-alt,
+  .loop-breathe,
+  .loop-twinkle,
+  .loop-spin {
+    animation: none !important;
+  }
+}

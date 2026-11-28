@@ -1,0 +1,23 @@
+# Dependencies & build output (Vercel installs and builds these itself)
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Local env / secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Vercel
+.vercel/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Design reference only — not used by the site, not ours to publish
+public/videos/
