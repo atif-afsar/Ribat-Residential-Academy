@@ -6,30 +6,32 @@ let lenisInstance: Lenis | null = null;
 let wake: () => void = () => {};
 
 /**
- * Premium smooth scrolling on every device (wheel + touch inertia via Lenis `syncTouch`).
+ * Smooth scrolling.
+ *
+ * - Mouse / trackpad devices: Lenis wheel glide (soft, weighted, premium).
+ * - Phones & tablets: the browser's NATIVE scrolling. It runs on the GPU
+ *   compositor, tracks the finger exactly and has the platform's momentum
+ *   fling. Lenis is not loaded at all there: its touch mode drives scrolling
+ *   from JavaScript (lags behind the finger) and its non-passive touch
+ *   listeners make the browser wait for the main thread before every scroll.
+ *   All scroll-linked animations still run — Motion follows native scroll.
  *
  * Performance: Lenis is ticked from Motion's frame loop (same frame as the
- * scroll-linked animations) and ONLY while the page is moving — the loop
- * sleeps once the glide settles, so an idle page costs nothing.
+ * scroll-linked animations) and ONLY while the page is moving.
  */
 export function useSmoothScroll() {
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Touch-first device = no precise hovering pointer (phones, tablets).
+    const touchFirst = !window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-    if (!reduce) {
-      // Budget phones (≤4 cores or ≤3 GB RAM) keep the browser's native touch momentum —
-      // JS-driven touch scrolling would cost them frames. Everyone else gets Lenis touch glide.
-      const nav = navigator as Navigator & { deviceMemory?: number };
-      const lowEnd = (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 3;
+    if (!reduce && !touchFirst) {
       const lenis = new Lenis({
         lerp: 0.085, // wheel glide: soft, weighted, premium
         smoothWheel: true,
-        syncTouch: !lowEnd, // smooth inertial scrolling on phones too
-        syncTouchLerp: 0.075, // Lenis-tuned touch glide
-        touchInertiaExponent: 1.7, // natural phone-like momentum
-        touchMultiplier: 1,
+        syncTouch: false, // touch on hybrid laptops stays native too
         wheelMultiplier: 1,
-        allowNestedScroll: true, // sideways rows & the profile sheet scroll natively
+        allowNestedScroll: true, // the profile sheet scrolls natively
         autoRaf: false,
       });
       lenisInstance = lenis;
@@ -59,7 +61,7 @@ export function useSmoothScroll() {
         frame.read(tick);
       };
 
-      const inputs: (keyof WindowEventMap)[] = ['wheel', 'touchstart', 'touchmove', 'touchend', 'keydown', 'pointerdown'];
+      const inputs: (keyof WindowEventMap)[] = ['wheel', 'keydown', 'pointerdown'];
       inputs.forEach((ev) => window.addEventListener(ev, wake, { passive: true }));
       lenis.on('scroll', wake);
       if (document.documentElement.classList.contains('is-loading')) lenis.stop();
@@ -155,6 +157,7 @@ export function setScrollLocked(locked: boolean) {
     }
   }
   document.documentElement.style.overflow = locked ? 'hidden' : '';
+  document.body.style.overflow = locked ? 'hidden' : '';
 }
 
 /**

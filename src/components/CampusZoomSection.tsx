@@ -97,7 +97,7 @@ export const CampusZoomSection: React.FC = () => {
 
   let k = 0;
   return (
-    <section ref={ref} className="relative h-[210vh] sm:h-[280vh]" aria-label="Life on campus">
+    <section ref={ref} className="relative h-[160vh] sm:h-[280vh]" aria-label="Life on campus">
       <div ref={stageRef} className="sticky top-0 flex h-screen items-center justify-center overflow-hidden">
         <div className="grid gap-3 sm:gap-4" style={{ width: gridWidth, gridTemplateColumns: `repeat(${cols}, 1fr)` }}>
           {Array.from({ length: total }, (_, i) => {

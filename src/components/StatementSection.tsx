@@ -114,7 +114,7 @@ export const StatementSection: React.FC = () => {
   const step = 0.42 / total;
 
   return (
-    <section ref={ref} className="relative h-[240vh] sm:h-[320vh]" aria-label="Our promise">
+    <section ref={ref} className="relative h-[180vh] sm:h-[320vh]" aria-label="Our promise">
       <div className="sticky top-0 flex h-screen flex-col items-center overflow-hidden">
         <motion.div
           style={{ y: textY, opacity: textOpacity }}
