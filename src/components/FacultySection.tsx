@@ -312,8 +312,8 @@ export const FacultySection: React.FC = () => {
         </div>
       </div>
 
-      {/* Phones: swipeable row · Desktop: centred wrap */}
-      <div className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-px-4 px-4 pb-2 sm:px-8 md:flex-wrap md:justify-center md:gap-5 md:overflow-visible md:pb-0">
+      {/* Phones: 2-up grid · Tablet: 3-up · Desktop: centred wrap */}
+      <div className="mt-10 grid grid-cols-2 gap-x-3 gap-y-6 px-4 sm:grid-cols-3 sm:gap-x-4 sm:px-8 md:flex md:flex-wrap md:justify-center md:gap-5">
         {FACULTY.map((f, i) => (
           <motion.figure
             key={f.id}
@@ -321,13 +321,13 @@ export const FacultySection: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.8, delay: (i % 5) * 0.07, ease }}
-            className="group w-[40vw] max-w-[210px] shrink-0 snap-start md:w-[190px] lg:w-[200px]"
+            className="group min-w-0 md:w-[190px] md:shrink-0 lg:w-[200px]"
           >
             <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-white ring-1 ring-black/[0.04] transition-shadow duration-500 group-hover:shadow-[0_24px_40px_-20px_rgba(11,61,42,0.45)]">
               <Img
                 src={f.photo}
                 alt={`${f.name}, Gravity faculty`}
-                sizes="(max-width: 768px) 40vw, 200px"
+                sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 200px"
                 className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.05]"
               />
               <span className="absolute bottom-2 left-2 rounded-full bg-emerald px-2.5 py-1 text-[12px] font-semibold text-gold">

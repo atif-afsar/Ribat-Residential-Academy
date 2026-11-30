@@ -16,8 +16,8 @@ const HIGHLIGHTS = [
 ];
 
 function Metric({ m }: { m: GravityResult['metric'] }) {
-  const num = 'font-display text-[30px] leading-none font-semibold tracking-tight text-emerald sm:text-[34px]';
-  const unit = 'text-[13px] font-semibold text-emerald-soft';
+  const num = 'font-display text-[22px] leading-none font-semibold tracking-tight text-emerald sm:text-[34px]';
+  const unit = 'text-[11px] font-semibold text-emerald-soft sm:text-[13px]';
   switch (m.kind) {
     case 'air':
       return (
@@ -100,7 +100,7 @@ function MouseTilt({ children, className = '' }: { children: React.ReactNode; cl
   );
 }
 
-function PosterCard({ r, index }: { r: GravityResult; index: number }) {
+function PosterCard({ r, index, className = '' }: { r: GravityResult; index: number; className?: string }) {
   return (
     <motion.article
       initial={{ opacity: 0, y: 70, rotateX: 22, scale: 0.94 }}
@@ -108,7 +108,7 @@ function PosterCard({ r, index }: { r: GravityResult; index: number }) {
       viewport={{ once: true, amount: 0.25 }}
       transition={{ duration: 1, delay: (index % 3) * 0.12, ease }}
       style={{ transformOrigin: '50% 100%' }}
-      className="w-[80vw] max-w-[360px] shrink-0 snap-center sm:w-auto sm:max-w-none"
+      className={`min-w-0 ${className}`}
     >
       <TiltCard className="group">
         <div className="relative overflow-hidden rounded-[24px] bg-white shadow-[0_40px_70px_-35px_rgba(0,0,0,0.75)] ring-1 ring-black/5 transition-shadow duration-500 group-hover:shadow-[0_50px_80px_-30px_rgba(232,201,143,0.45)]">
@@ -116,8 +116,8 @@ function PosterCard({ r, index }: { r: GravityResult; index: number }) {
             <Img
               src={r.poster}
               alt={`${r.name} — ${r.exam}${r.detail ? `, ${r.detail}` : ''}`}
-              sizes="(max-width: 640px) 80vw, (max-width: 1024px) 45vw, 380px"
-              className="h-full w-full object-contain p-2 transition-transform duration-700 group-hover:scale-[1.03]"
+              sizes="(max-width: 1024px) 50vw, 380px"
+              className="h-full w-full object-contain p-1 transition-transform sm:p-2 duration-700 group-hover:scale-[1.03]"
             />
             {/* one-time gold sheen on reveal */}
             <motion.div
@@ -129,17 +129,17 @@ function PosterCard({ r, index }: { r: GravityResult; index: number }) {
               transition={{ duration: 1.3, delay: 0.55 + (index % 3) * 0.12, ease: 'easeInOut' }}
             />
             {r.star && (
-              <span className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-emerald px-3 py-1.5 text-[12px] font-semibold text-gold shadow-md">
-                <Sparkles className="h-3.5 w-3.5" /> Star performer
+              <span className="absolute top-2 left-2 flex items-center gap-1 rounded-full bg-emerald px-2 py-1 text-[10.5px] font-semibold text-gold shadow-md sm:top-3 sm:left-3 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-[12px]">
+                <Sparkles className="h-3 w-3 sm:h-3.5 sm:w-3.5" /> Star performer
               </span>
             )}
           </div>
-          <div className="flex items-end justify-between gap-3 border-t border-black/[0.06] px-4 py-3.5 sm:px-5 sm:py-4">
+          <div className="flex flex-col gap-1.5 border-t border-black/[0.06] px-3 py-3 sm:flex-row sm:items-end sm:justify-between sm:gap-3 sm:px-5 sm:py-4">
             <div className="min-w-0">
-              <span className="inline-block rounded-full bg-emerald/[0.08] px-2.5 py-1 text-[12px] font-semibold text-emerald">
+              <span className="inline-block rounded-full bg-emerald/[0.08] px-2 py-0.5 text-[11px] font-semibold text-emerald sm:px-2.5 sm:py-1 sm:text-[12px]">
                 {r.exam}
               </span>
-              <p className="mt-1.5 truncate text-[13.5px] text-muted">{r.detail}</p>
+              <p className="mt-1 truncate text-[12px] text-muted sm:mt-1.5 sm:text-[13.5px]">{r.detail}</p>
             </div>
             <Metric m={r.metric} />
           </div>
@@ -147,6 +147,16 @@ function PosterCard({ r, index }: { r: GravityResult; index: number }) {
       </TiltCard>
     </motion.article>
   );
+}
+
+/** Centre a lone card on the last row (2 columns below lg, 3 from lg). */
+function lastCardClass(i: number, total: number) {
+  if (i !== total - 1) return '';
+  const cls: string[] = [];
+  if (total % 2 === 1) cls.push('col-span-2 mx-auto w-[calc(50%-0.375rem)] sm:w-[calc(50%-0.625rem)]');
+  if (total % 3 === 1) cls.push('lg:col-span-1 lg:col-start-2 lg:w-auto');
+  else if (total % 2 === 1) cls.push('lg:col-span-1 lg:w-auto');
+  return cls.join(' ');
 }
 
 export const ResultsSection: React.FC = () => (
@@ -200,12 +210,11 @@ export const ResultsSection: React.FC = () => (
       </div>
 
       {/* Posters: swipe row on phones, grid from tablet up */}
-      <div className="no-scrollbar -mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain px-4 [perspective:1200px] pt-4 pb-8 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 lg:gap-6">
+      <div className="mt-8 grid grid-cols-2 gap-3 [perspective:1200px] pt-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
         {GRAVITY_RESULTS.map((r, i) => (
-          <PosterCard key={r.id} r={r} index={i} />
+          <PosterCard key={r.id} r={r} index={i} className={lastCardClass(i, GRAVITY_RESULTS.length)} />
         ))}
       </div>
-      <p className="-mt-3 text-center text-[13px] text-white/50 sm:hidden">Swipe to see all {GRAVITY_RESULTS.length} →</p>
 
       {/* Star performer achievements */}
       <motion.div

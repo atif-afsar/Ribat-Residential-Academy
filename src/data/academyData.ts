@@ -204,6 +204,14 @@ export const GRAVITY_RESULTS: GravityResult[] = [
     poster: '/images/poster-mohammad-azaan.webp',
   },
   {
+    id: 'armaghan',
+    name: 'Armaghan',
+    exam: 'NEET',
+    metric: { kind: 'air', value: 887 },
+    detail: 'NEET topper',
+    poster: '/images/poster-armaghan.webp',
+  },
+  {
     id: 'adnan-raza',
     name: 'Adnan Raza',
     exam: 'JEE Main 2026',
