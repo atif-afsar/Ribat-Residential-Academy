@@ -99,7 +99,7 @@ export const Hero: React.FC = () => {
         className="relative z-10 mt-12 px-4 text-center sm:mt-16"
       >
         <p className="mx-auto max-w-[44ch] text-[16px] leading-relaxed text-muted sm:text-[18px]">
-          Ribat Residential Academy — a residential unit of Gravity. Focused 4, 2 and 1-year
+          Ribat Residential Academy — a residential unit of Gravity Classes. Focused 4, 2 and 1-year
           programs, schooling at ACN International School, and a campus built on Taleem and
           Tarbiyah.
         </p>

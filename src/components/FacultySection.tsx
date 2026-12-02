@@ -1,21 +1,27 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Quote, X } from 'lucide-react';
-import { BOARD, FACULTY, type BoardMember } from '../data/academyData';
+import { BOARD, FACULTY, type BoardMember, type FacultyMember } from '../data/academyData';
 import { setScrollLocked, useMediaQuery } from '../lib/hooks';
 import { RevealText } from './ui/RevealText';
 import { CountUp } from './ui/CountUp';
 import { Img } from './ui/Img';
 
 const ease = [0.22, 1, 0.36, 1] as const;
-const totalYears = FACULTY.reduce((sum, f) => sum + f.years, 0);
-const mostYears = Math.max(...FACULTY.map((f) => f.years));
+const bestAir = Math.min(...FACULTY.map((f) => Number(f.mentorOf.air)));
 
 const STATS = [
-  { value: FACULTY.length, suffix: '', label: 'Expert mentors' },
-  { value: totalYears, suffix: '+', label: 'Years combined' },
-  { value: mostYears, suffix: '+', label: 'Years, most senior' },
+  { prefix: '', value: FACULTY.length, label: 'Expert mentors' },
+  { prefix: '', value: new Set(FACULTY.map((f) => f.subject)).size, label: 'Subjects · PCMB' },
+  { prefix: 'AIR ', value: bestAir, label: 'Best rank mentored' },
 ];
+
+const SUBJECT_TONE: Record<FacultyMember['subject'], string> = {
+  Physics: 'bg-emerald text-gold',
+  Chemistry: 'bg-maroon text-white',
+  Biology: 'bg-[#5d8a1e] text-white',
+  Mathematics: 'bg-ink text-lime',
+};
 
 function AirChips({ results, light }: { results: NonNullable<BoardMember['results']>; light?: boolean }) {
   return (
@@ -289,7 +295,8 @@ export const FacultySection: React.FC = () => {
             />
           </div>
           <p className="mt-3 max-w-[46ch] text-[16px] leading-relaxed text-muted">
-            Experienced Gravity mentors behind Ribat's JEE &amp; NEET classrooms.
+            IITians, NITians and senior mentors from Aakash, Allen, Resonance and VMC — the academic
+            team behind Ribat's JEE &amp; NEET classrooms.
           </p>
         </div>
         <div className="grid grid-cols-3 gap-2 sm:gap-3">
@@ -303,8 +310,8 @@ export const FacultySection: React.FC = () => {
               className="rounded-[18px] bg-surface px-3 py-4 text-center sm:px-6 sm:py-5"
             >
               <span className="block font-display text-[28px] leading-none font-semibold tracking-tight text-emerald sm:text-[36px]">
+                {s.prefix && <span className="text-[0.6em] text-emerald-soft">{s.prefix}</span>}
                 <CountUp value={s.value} />
-                {s.suffix}
               </span>
               <span className="mt-2 block text-[12px] leading-tight font-medium text-muted sm:text-[13.5px]">{s.label}</span>
             </motion.div>
@@ -312,30 +319,34 @@ export const FacultySection: React.FC = () => {
         </div>
       </div>
 
-      {/* Phones: 2-up grid · Tablet: 3-up · Desktop: centred wrap */}
-      <div className="mt-10 grid grid-cols-2 gap-x-3 gap-y-6 px-4 sm:grid-cols-3 sm:gap-x-4 sm:px-8 md:flex md:flex-wrap md:justify-center md:gap-5">
+      {/* Phones: 2-up · Tablet: 3-up · Desktop: 4-up (Physics, Chemistry, Biology, Maths) */}
+      <div className="mt-10 grid grid-cols-2 gap-x-3 gap-y-7 px-4 sm:grid-cols-3 sm:gap-x-4 sm:px-8 lg:grid-cols-4 lg:gap-x-6">
         {FACULTY.map((f, i) => (
           <motion.figure
             key={f.id}
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8, delay: (i % 5) * 0.07, ease }}
-            className="group min-w-0 md:w-[190px] md:shrink-0 lg:w-[200px]"
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.8, delay: (i % 4) * 0.07, ease }}
+            className="group min-w-0"
           >
             <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-white ring-1 ring-black/[0.04] transition-shadow duration-500 group-hover:shadow-[0_24px_40px_-20px_rgba(11,61,42,0.45)]">
               <Img
                 src={f.photo}
-                alt={`${f.name}, Gravity faculty`}
-                sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 200px"
+                alt={`${f.name}, ${f.subject} faculty at Ribat Residential Academy`}
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 280px"
                 className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.05]"
               />
-              <span className="absolute bottom-2 left-2 rounded-full bg-emerald px-2.5 py-1 text-[12px] font-semibold text-gold">
-                {f.years}+ yrs
+              <span className={`absolute bottom-2 left-2 rounded-full px-2.5 py-1 text-[11.5px] font-semibold sm:text-[12px] ${SUBJECT_TONE[f.subject]}`}>
+                {f.subject}
               </span>
             </div>
-            <figcaption className="mt-3 px-0.5 font-display text-[16px] font-semibold tracking-tight sm:text-[17px]">
-              {f.name}
+            <figcaption className="mt-3 px-0.5">
+              <span className="block font-display text-[16px] font-semibold tracking-tight sm:text-[17px]">{f.name}</span>
+              {f.former && <span className="mt-0.5 block text-[13px] leading-snug text-muted sm:text-[13.5px]">{f.former}</span>}
+              <span className="mt-1.5 block text-[13px] leading-snug text-ink/80 sm:text-[13.5px]">
+                Mentor of <strong className="font-semibold text-maroon">AIR {f.mentorOf.air}</strong> in {f.mentorOf.exam}
+              </span>
             </figcaption>
           </motion.figure>
         ))}

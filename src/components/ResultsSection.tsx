@@ -1,7 +1,22 @@
 import React from 'react';
 import { motion, useMotionTemplate, useMotionValue, useSpring } from 'motion/react';
-import { Award, Sparkles } from 'lucide-react';
-import { GRAVITY_RESULTS, STAR_ACHIEVEMENTS, type GravityResult } from '../data/academyData';
+import { Award, Quote, Sparkles } from 'lucide-react';
+import {
+  GRAVITY_RESULTS,
+  JEE_ADV_ACHIEVERS,
+  JEE_ADV_TOP,
+  LEGACY_JEE,
+  LEGACY_NEET,
+  NEET_ACHIEVERS,
+  NEET_MORE,
+  STAR_ACHIEVEMENTS,
+  TOPPERS_2026,
+  jeeAdvPhoto,
+  type GravityResult,
+  type JeeAdvAchiever,
+  type LegacyYear,
+  type Topper,
+} from '../data/academyData';
 import { RevealText } from './ui/RevealText';
 import { useMediaQuery } from '../lib/hooks';
 import { CountUp } from './ui/CountUp';
@@ -10,10 +25,199 @@ import { Img } from './ui/Img';
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const HIGHLIGHTS = [
-  { prefix: 'AIR ', value: 180, decimals: 0, suffix: '', label: 'Best NEET rank' },
+  { prefix: 'AIR ', value: 3, decimals: 0, suffix: '', label: 'Best JEE Advanced rank' },
+  { prefix: '', value: 715, decimals: 0, suffix: '/720', label: 'Highest NEET marks' },
   { prefix: '', value: 99.67, decimals: 2, suffix: '', label: 'Top JEE Main percentile' },
-  { prefix: '', value: 700, decimals: 0, suffix: '/720', label: 'Highest NEET marks' },
 ];
+
+/** Brochure colours: lime circles, red JEE banner, deep green NEET banner. */
+const LIME = '#a6ce38';
+const JEE_RED = '#ed1c24';
+const NEET_GREEN = '#0b5130';
+
+/** Circular achiever photo, rendered from the brochure at full resolution. */
+function AchieverPhoto({ src, alt, size, className = '' }: { src: string; alt: string; size: number; className?: string }) {
+  return (
+    <img
+      src={src}
+      alt={alt}
+      width={size}
+      height={size}
+      loading="lazy"
+      decoding="async"
+      draggable={false}
+      className={`aspect-square w-full rounded-full object-cover ${className}`}
+    />
+  );
+}
+
+function FadeUp({ children, className = '', delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.8, delay, ease }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function Banner({ children, color }: { children: React.ReactNode; color: string }) {
+  return (
+    <h3
+      className="rounded-full px-5 py-2.5 text-center font-display text-[17px] font-bold tracking-wide text-white uppercase sm:text-[22px]"
+      style={{ background: color }}
+    >
+      {children}
+    </h3>
+  );
+}
+
+function TopperCard({ t, index }: { t: Topper; index: number }) {
+  const lime = t.tone === 'lime';
+  return (
+    <FadeUp delay={(index % 2) * 0.1} className="h-full">
+      <article className="flex h-full flex-col overflow-hidden rounded-[24px] bg-white text-ink shadow-[0_40px_70px_-40px_rgba(0,0,0,0.7)] sm:flex-row lg:flex-col">
+        <div
+          className="flex items-center gap-4 p-5 sm:w-[46%] sm:shrink-0 lg:w-auto lg:justify-center lg:gap-8"
+          style={{ background: lime ? LIME : NEET_GREEN }}
+        >
+          <div className="w-[104px] shrink-0 sm:w-[118px]">
+            <AchieverPhoto src={t.photo} alt={`${t.name}, ${t.exam} — ${t.score} ${t.scoreLabel.toLowerCase()}`} size={456} />
+          </div>
+          <div className="min-w-0 text-center">
+            {!lime && <p className="text-[13px] font-bold tracking-wide text-white uppercase">{t.scoreLabel}</p>}
+            <p
+              className="font-display text-[30px] leading-none font-extrabold tracking-tight sm:text-[34px]"
+              style={{ color: lime ? JEE_RED : '#f8c51c' }}
+            >
+              {t.score}
+            </p>
+            {lime && <p className="mt-0.5 text-[15px] font-extrabold tracking-wide text-ink uppercase">{t.scoreLabel}</p>}
+            {t.rank && <p className="mt-1 font-display text-[22px] leading-none font-extrabold text-white">{t.rank}</p>}
+            <p className={`mt-2 inline-block px-2 py-0.5 text-[12.5px] font-bold uppercase ${lime ? 'bg-white text-ink' : 'bg-white text-[#0b5130]'}`}>
+              {t.name}
+            </p>
+            <p className={`mt-1.5 text-[11.5px] font-semibold ${lime ? 'text-ink' : 'text-white/85'}`}>Roll No. {t.roll}</p>
+          </div>
+        </div>
+        <blockquote className="relative m-3 flex-1 rounded-[16px] border-2 border-dotted border-[#0b5130]/35 p-4 sm:p-5">
+          <Quote className="h-5 w-5 text-maroon" aria-hidden="true" />
+          <p className="mt-2 text-[14.5px] leading-relaxed text-ink/80">{t.quote}</p>
+          <footer className="mt-3 text-[13px] font-semibold text-emerald">
+            — {t.name}, {t.exam}
+          </footer>
+        </blockquote>
+      </article>
+    </FadeUp>
+  );
+}
+
+function AirLabel({ a, big }: { a: JeeAdvAchiever; big?: boolean }) {
+  return (
+    <p className="flex items-baseline justify-center gap-1 whitespace-nowrap">
+      <span className={`font-display font-extrabold text-ink ${big ? 'text-[15px] sm:text-[24px]' : 'text-[12px] sm:text-[14px]'}`}>AIR -</span>
+      <span
+        className={`font-display leading-none font-extrabold ${big ? 'text-[30px] sm:text-[48px]' : 'text-[21px] sm:text-[26px]'}`}
+        style={{ color: JEE_RED }}
+      >
+        {a.rank}
+      </span>
+      {a.star && <span className="self-start text-[11px] font-bold text-ink">*</span>}
+    </p>
+  );
+}
+
+function JeeAdvancedPanel() {
+  return (
+    <FadeUp>
+      <Banner color={JEE_RED}>JEE Advanced achievers</Banner>
+      <ul className="mx-auto mt-6 grid max-w-[640px] grid-cols-3 gap-3 sm:gap-8">
+        {JEE_ADV_TOP.map((a) => (
+          <li key={a.rank} className="text-center">
+            <AirLabel a={a} big />
+            <div className="mx-auto mt-2 w-full max-w-[150px]">
+              <AchieverPhoto src={jeeAdvPhoto(a.rank)} alt={`${a.name} — JEE Advanced AIR ${a.rank}`} size={253} />
+            </div>
+            <p className="mt-2 text-[12px] font-extrabold tracking-wide uppercase sm:text-[14px]">{a.name}</p>
+          </li>
+        ))}
+      </ul>
+      <ul className="mt-8 grid grid-cols-3 gap-x-3 gap-y-6 sm:grid-cols-4 sm:gap-x-5 md:grid-cols-6">
+        {JEE_ADV_ACHIEVERS.map((a) => (
+          <li key={a.rank} className="relative text-center">
+            {a.note && (
+              <p className="absolute inset-x-0 -top-3 text-[9.5px] leading-none font-semibold text-ink/60 uppercase">({a.note})</p>
+            )}
+            <AirLabel a={a} />
+            <div className="mx-auto mt-2 w-full max-w-[128px]">
+              <AchieverPhoto src={jeeAdvPhoto(a.rank)} alt={`JEE Advanced AIR ${a.rank} achiever`} size={292} />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </FadeUp>
+  );
+}
+
+function NeetPanel() {
+  return (
+    <FadeUp>
+      <Banner color={NEET_GREEN}>NEET achievers</Banner>
+      <ul className="mt-7 grid grid-cols-3 gap-x-3 gap-y-6 sm:grid-cols-4 sm:gap-x-6">
+        {NEET_ACHIEVERS.map((n) => (
+          <li key={n.photo} className="text-center">
+            <p className="font-display text-[12px] font-extrabold text-ink uppercase sm:text-[16px]">Marks</p>
+            <p className="font-display text-[19px] leading-none font-extrabold sm:text-[28px]" style={{ color: JEE_RED }}>
+              {n.marks}/720
+            </p>
+            <div className="mx-auto mt-2 w-full max-w-[180px]">
+              <AchieverPhoto src={n.photo} alt={`NEET achiever — ${n.marks}/720 marks`} size={496} />
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-8 text-center text-[12px] font-semibold tracking-[0.14em] text-muted uppercase">More NEET selections</p>
+      <ul className="mt-4 grid grid-cols-4 gap-3 sm:grid-cols-7 sm:gap-5">
+        {NEET_MORE.map((src, i) => (
+          <li key={src} className="mx-auto w-full max-w-[96px]">
+            <AchieverPhoto src={src} alt={`NEET selection ${i + 1}`} size={252} />
+          </li>
+        ))}
+      </ul>
+    </FadeUp>
+  );
+}
+
+function LegacyCard({ title, years, accent }: { title: string; years: LegacyYear[]; accent: string }) {
+  return (
+    <FadeUp className="rounded-[24px] bg-white p-4 text-ink sm:p-6">
+      <h3 className="inline-block rounded-full px-4 py-1.5 font-display text-[16px] font-bold text-white sm:text-[18px]" style={{ background: accent }}>
+        {title}
+      </h3>
+      <div className="mt-4 space-y-3">
+        {years.map((y) => (
+          <div key={y.year} className="rounded-[16px]" style={{ boxShadow: `inset 0 0 0 1.5px ${LIME}` }}>
+            <p className="-mt-px inline-block rounded-br-[12px] rounded-tl-[15px] px-3 py-1 text-[13px] font-bold text-ink" style={{ background: LIME }}>
+              {title.includes('NEET') ? `NEET (UG) ${y.year}` : `JEE (Mains + Adv.) ${y.year}`}
+            </p>
+            <ul className="grid gap-x-5 gap-y-1.5 px-4 pt-2 pb-3.5 sm:grid-cols-2">
+              {y.items.map((it) => (
+                <li key={it} className="flex gap-2 text-[13.5px] leading-snug font-medium text-ink/85">
+                  <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: JEE_RED }} />
+                  {it}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </FadeUp>
+  );
+}
 
 function Metric({ m }: { m: GravityResult['metric'] }) {
   const num = 'font-display text-[22px] leading-none font-semibold tracking-tight text-emerald sm:text-[34px]';
@@ -216,6 +420,37 @@ export const ResultsSection: React.FC = () => (
         ))}
       </div>
 
+      {/* 2026 toppers in their own words */}
+      <div className="mt-16 sm:mt-20">
+        <p className="eyebrow text-gold">2026 toppers · in their own words</p>
+        <h3 className="mt-3 font-display text-[26px] leading-tight font-semibold tracking-tight sm:text-[34px]">
+          JEE Main &amp; NEET 2026
+        </h3>
+        <div className="mt-7 grid gap-5 lg:grid-cols-2">
+          {TOPPERS_2026.map((t, i) => (
+            <TopperCard key={t.id} t={t} index={i} />
+          ))}
+        </div>
+      </div>
+
+      {/* Brochure achiever boards — every result, nothing hidden */}
+      <div className="mt-16 space-y-14 rounded-[28px] bg-white px-3 py-7 text-ink sm:mt-20 sm:px-8 sm:py-10">
+        <JeeAdvancedPanel />
+        <NeetPanel />
+      </div>
+
+      {/* Year-wise legacy */}
+      <div className="mt-16 sm:mt-20">
+        <p className="eyebrow text-gold">Legacy of Ribat</p>
+        <h3 className="mt-3 font-display text-[26px] leading-tight font-semibold tracking-tight sm:text-[34px]">
+          Year after year, in JEE &amp; NEET
+        </h3>
+        <div className="mt-7 grid gap-5 lg:grid-cols-2">
+          <LegacyCard title="Legacy in JEE" years={LEGACY_JEE} accent={JEE_RED} />
+          <LegacyCard title="Legacy in NEET" years={LEGACY_NEET} accent={NEET_GREEN} />
+        </div>
+      </div>
+
       {/* Star performer achievements */}
       <motion.div
         initial={{ opacity: 0, y: 40 }}
@@ -253,7 +488,8 @@ export const ResultsSection: React.FC = () => (
       </motion.div>
 
       <p className="mt-6 text-center text-[12.5px] text-white/45">
-        Results of Gravity Classes, Aligarh · as published at gravityclassesaligarh.com
+        Results of Gravity Classes, Aligarh — Ribat is its residential unit · as published in the Ribat
+        Residential Academy brochure
       </p>
     </div>
   </section>

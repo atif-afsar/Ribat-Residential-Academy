@@ -14,13 +14,15 @@ export const IMG = {
 export const ACADEMY = {
   name: 'Ribat Residential Academy',
   short: 'Ribat',
-  unitLine: 'A Residential Unit of Gravity',
+  unitLine: 'A Residential Unit of Gravity Classes',
   mainTheme: "India's best residential program for JEE & NEET",
   schooling: 'ACN International School',
   vision: 'Taleem and Tarbiyah',
   city: 'Aligarh, Uttar Pradesh',
+  address: 'ACN City, New Kasimpur Power House Colony Road, Saatha, Aligarh, U.P. 202127',
+  site: 'https://ribatresidentialacademy.com',
   phone: '+91 86799 00256',
-  email: 'admissions@ribatacademy.in',
+  email: 'ribatresidentialacademy@gmail.com',
   hours: 'Mon – Sat · 9:00 AM – 6:00 PM',
 } as const;
 
@@ -206,9 +208,9 @@ export const GRAVITY_RESULTS: GravityResult[] = [
   {
     id: 'armaghan',
     name: 'Armaghan',
-    exam: 'NEET',
+    exam: 'NEET 2026',
     metric: { kind: 'air', value: 887 },
-    detail: 'NEET topper',
+    detail: '659 / 720 marks',
     poster: '/images/poster-armaghan.webp',
   },
   {
@@ -243,6 +245,169 @@ export const GRAVITY_RESULTS: GravityResult[] = [
     detail: 'Multi-olympiad achiever',
     poster: '/images/poster-samara-firdaus.webp',
     star: true,
+  },
+];
+
+/* ---------- Results from the Ribat brochure (8-pager PDF) ---------- */
+
+export interface Topper {
+  id: string;
+  name: string;
+  exam: string;
+  /** Big figure on the card, e.g. "99.67" or "659/720". */
+  score: string;
+  scoreLabel: string;
+  /** Optional second line, e.g. "AIR 887". */
+  rank?: string;
+  roll: string;
+  photo: string;
+  quote: string;
+  tone: 'lime' | 'green';
+}
+
+/** 2026 toppers with their own words, typed from their handwritten notes. */
+export const TOPPERS_2026: Topper[] = [
+  {
+    id: 'adnan-raza',
+    name: 'Adnan Raza',
+    exam: 'JEE Main 2026',
+    score: '99.67',
+    scoreLabel: 'Percentile',
+    roll: 'UP120302791',
+    photo: '/images/results/topper-adnan-raza.webp',
+    quote:
+      'I secured 99.6 percentile in Joint Entrance Examination Main 2026 (Phase 1) and I sincerely thank Gravity Classes, Aligarh for their guidance and support. The regular tests, detailed analysis and strong conceptual teaching helped me improve consistently. The faculty’s motivation and disciplined environment played a key role in my success. I’m truly grateful for their mentorship throughout my preparation journey.',
+    tone: 'lime',
+  },
+  {
+    id: 'mohd-ali-umar',
+    name: 'Mohd Ali Umar',
+    exam: 'JEE Main 2026',
+    score: '99.11',
+    scoreLabel: 'Percentile',
+    roll: 'UP120301776',
+    photo: '/images/results/topper-mohd-ali-umar.webp',
+    quote:
+      'I got 99.11 percentile in JEE Main 2026. I studied at Gravity Classes, Aligarh and the guidance, doubt sessions & the test series helped me a lot. Thank you to all my teachers and the Gravity team.',
+    tone: 'lime',
+  },
+  {
+    id: 'armaghan',
+    name: 'Armaghan',
+    exam: 'NEET 2026',
+    score: '659/720',
+    scoreLabel: 'Marks',
+    rank: 'AIR 887',
+    roll: '4420102168',
+    photo: '/images/results/topper-armaghan.webp',
+    quote:
+      'I am Armaghan, a Class 12 regular student at Gravity Classes, Aligarh. I scored 659/720 in NEET and secured AIR 887. With the constant support, guidance and motivation of my teachers — I am truly grateful to Gravity Classes for believing in me and helping me turn my hard work into this achievement.',
+    tone: 'green',
+  },
+  {
+    id: 'daniyal-khan',
+    name: 'Daniyal Khan',
+    exam: 'NEET 2026',
+    score: '637/720',
+    scoreLabel: 'Marks',
+    rank: 'AIR 2512',
+    roll: '4408412061',
+    photo: '/images/results/topper-daniyal-khan.webp',
+    quote:
+      'I am Daniyal, a Class 12 regular student at Gravity Classes, Aligarh. I scored 637/720 in NEET and secured AIR 2512. With the constant support, guidance and motivation of my teachers — I am truly grateful to Gravity Classes for believing in me and helping me turn my hard work into this achievement.',
+    tone: 'green',
+  },
+];
+
+export interface JeeAdvAchiever {
+  rank: number;
+  name?: string;
+  /** Marked with an asterisk in the brochure. */
+  star?: boolean;
+  note?: string;
+}
+
+const STARRED_JEE_ADV = new Set([7, 40, 48, 68, 150, 177, 348]);
+const jeeAdv = (rank: number, extra: Partial<JeeAdvAchiever> = {}): JeeAdvAchiever => ({
+  rank,
+  star: STARRED_JEE_ADV.has(rank),
+  ...extra,
+});
+
+/** Top three are shown large, the rest in a grid — sorted by rank. */
+export const JEE_ADV_TOP: JeeAdvAchiever[] = [
+  jeeAdv(3, { name: 'Majid' }),
+  jeeAdv(7, { name: 'Aman' }),
+  jeeAdv(40, { name: 'M. Saad' }),
+];
+export const JEE_ADV_ACHIEVERS: JeeAdvAchiever[] = [
+  48, 58, 68, 76, 150, 177, 194, 244, 246, 264, 266, 284, 337, 348, 453, 466, 493, 494, 497, 513, 515, 523,
+  725, 806, 809, 829, 857, 884, 903, 940, 979, 1018, 1025, 1104, 1121, 1129,
+].map((r) => jeeAdv(r, r === 76 ? { note: 'Gen-EWS' } : {}));
+export const jeeAdvPhoto = (rank: number) => `/images/results/jee-adv-air-${rank}.webp`;
+
+/** NEET achievers by marks out of 720 (photo order follows the brochure). */
+export const NEET_ACHIEVERS = [715, 711, 710, 705, 705, 700, 697, 695, 692, 690, 690, 690].map((marks, i) => ({
+  marks,
+  photo: `/images/results/neet-${marks}-${i + 1}.webp`,
+}));
+/** More NEET selections pictured in the brochure without marks. */
+export const NEET_MORE = Array.from({ length: 14 }, (_, i) => `/images/results/neet-more-${i + 1}.webp`);
+
+export interface LegacyYear {
+  year: string;
+  items: string[];
+}
+
+export const LEGACY_JEE: LegacyYear[] = [
+  {
+    year: '2026',
+    items: [
+      'Mains — 187 students got 99+ percentile',
+      'Adv. — over 197 students cracked JEE Advanced',
+      '591 students got NITs / IITs',
+      '34 students got rank under 100 in JEE Advanced',
+    ],
+  },
+  {
+    year: '2025',
+    items: [
+      'Mains — 153 students got 99+ percentile',
+      'Adv. — over 213 students cracked JEE Advanced',
+      '578 students got NITs / IITs',
+      '29 students got rank under 100 in JEE Advanced',
+    ],
+  },
+  {
+    year: '2024',
+    items: [
+      'Mains — 178 students scored 99+ percentile',
+      'Adv. — over 240 students cracked JEE Advanced',
+      '618 students got NITs / IITs',
+      '38 students got rank under 100 in JEE Advanced',
+    ],
+  },
+];
+
+/** NEET (UG) 2026 is marked "No Data" in the brochure, so it is left out. */
+export const LEGACY_NEET: LegacyYear[] = [
+  {
+    year: '2025',
+    items: [
+      '15 students scored under 500 rank',
+      '27 students scored under 1000 rank',
+      '19 students selected in AIIMS',
+      '206 students got government medical colleges',
+    ],
+  },
+  {
+    year: '2024',
+    items: [
+      '11 students scored under 500 rank',
+      '21 students scored under 1000 rank',
+      '16 students selected in AIIMS',
+      '212 students got government medical colleges',
+    ],
   },
 ];
 
@@ -385,29 +550,39 @@ export const BOARD: BoardMember[] = [
 
 /* ------------------------------ Faculty ----------------------------- */
 
+export type Subject = 'Physics' | 'Chemistry' | 'Biology' | 'Mathematics';
+
 export interface FacultyMember {
   id: string;
   name: string;
-  years: number;
+  subject: Subject;
+  /** Former institutes, e.g. "Ex Aakash, Narayana". */
+  former?: string;
+  mentorOf: { air: string; exam: string };
   photo: string;
 }
 
-const fac = (name: string, years: number, file: string): FacultyMember => ({
-  id: file,
-  name,
-  years,
-  photo: `/images/faculty-${file}.webp`,
-});
+const fac = (
+  name: string,
+  subject: Subject,
+  former: string | undefined,
+  air: string,
+  exam: string,
+  file: string,
+): FacultyMember => ({ id: file, name, subject, former, mentorOf: { air, exam }, photo: `/images/faculty-${file}.webp` });
 
-/** Sorted by experience (most senior first). Board members are listed separately. */
+/** Academic team as listed in the Ribat brochure, grouped by subject. */
 export const FACULTY: FacultyMember[] = [
-  fac('Afsahul Huda', 33, 'afsarul-huda'),
-  fac('Akbar Kamal', 20, 'akbar-kamal'),
-  fac('Mayank Tiwari', 10, 'mayank-tiwari'),
-  fac('Mohd. Mumtaz', 10, 'mohd-mumtaz'),
-  fac('Luv Yadav', 8, 'luv-yadav'),
-  fac('Subhan Raza', 8, 'subhan-raza'),
-  fac('Agrim Singhal', 7, 'agrim-singhal'),
-  fac('Nikhil Yadav', 7, 'nikhil-yadav'),
-  fac('Saima Khan', 5, 'saima-khan'),
+  fac('Akbar Sir', 'Physics', 'Ex Aakash, Narayana', '113', 'JEE Advanced', 'akbar-kamal'),
+  fac('Danish Sir', 'Physics', undefined, '245', 'NEET', 'danish-physics'),
+  fac('Uzzam Sir', 'Physics', 'Ex VMC', '43', 'MVPP', 'uzzam'),
+  fac('Pavan Sir', 'Chemistry', 'Ex Allenite', '117', 'JEE Advanced', 'pavan'),
+  fac('Agrim Sir', 'Chemistry', 'Ex Aakashian', '63', 'NEET', 'agrim-singhal'),
+  fac('Warda Sultan', 'Chemistry', 'Ex Gravity Lucknow', '823', 'NEET', 'warda-sultan'),
+  fac('Mumtaz Sir', 'Biology', 'Ex Gravity Lucknow', '62', 'NEET', 'mumtaz'),
+  fac('Danish Sir', 'Biology', 'Ex Aakashian, Allen', '155', 'NEET', 'danish-biology'),
+  fac('Abhishek Sir', 'Biology', 'Ex Aakash, VMC', '07', 'NEET', 'abhishek'),
+  fac('Luv Sir', 'Mathematics', 'Ex Resonance', '25', 'JEE Advanced', 'luv-yadav'),
+  fac('Subhan Sir', 'Mathematics', 'Ex Aakashian', '763', 'JEE Advanced', 'subhan-raza'),
+  fac('Sarfaraz Sir', 'Mathematics', 'Ex Aakashian', '72', 'JEE Advanced', 'sarfaraz'),
 ];

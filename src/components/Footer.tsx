@@ -69,7 +69,10 @@ export const Footer: React.FC = () => (
         <div>
           <p className="text-[15px] font-semibold">Contact</p>
           <ul className="mt-3 space-y-2 text-[15px] text-ink/70">
-            <li className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5" /> {ACADEMY.city}</li>
+            <li className="flex items-start gap-2">
+              <MapPin className="mt-1 h-3.5 w-3.5 shrink-0" />
+              <address className="max-w-[30ch] not-italic">{ACADEMY.address}</address>
+            </li>
             <li>
               <a href={CONTACT.tel} className="inline-flex items-center gap-2 font-medium text-ink transition-colors hover:text-emerald">
                 <Phone className="h-3.5 w-3.5" /> {CONTACT.phone}
@@ -80,7 +83,11 @@ export const Footer: React.FC = () => (
                 <WhatsAppIcon className="h-4 w-4" /> WhatsApp us
               </a>
             </li>
-            <li className="flex items-center gap-2"><Mail className="h-3.5 w-3.5" /> {ACADEMY.email}</li>
+            <li>
+              <a href={`mailto:${ACADEMY.email}`} className="inline-flex items-center gap-2 break-all transition-colors hover:text-emerald">
+                <Mail className="h-3.5 w-3.5 shrink-0" /> {ACADEMY.email}
+              </a>
+            </li>
             <li className="text-muted">{ACADEMY.hours}</li>
           </ul>
         </div>
