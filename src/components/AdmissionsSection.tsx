@@ -92,7 +92,7 @@ export const AdmissionsSection: React.FC<Props> = ({ selectedProgramId }) => {
             </p>
             <a
               href="#programs"
-              className="mt-5 inline-flex items-center gap-1 rounded-full bg-white px-4 py-2 text-[15px] font-semibold text-ink transition-colors hover:bg-lime"
+              className="mt-5 inline-flex items-center gap-1 rounded-full bg-white px-4 py-2 text-[15px] font-semibold text-ink transition-colors hover:bg-leaf hover:text-white"
             >
               Compare programs <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
@@ -109,7 +109,7 @@ export const AdmissionsSection: React.FC<Props> = ({ selectedProgramId }) => {
         >
           <div
             aria-hidden="true"
-            className="loop-spin pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-gradient-to-br from-lime via-gold to-maroon/40 opacity-50 blur-3xl"
+            className="loop-spin pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-gradient-to-br from-leaf via-gold to-maroon/40 opacity-50 blur-3xl"
           />
           <AnimatePresence mode="wait">
             {sent ? (

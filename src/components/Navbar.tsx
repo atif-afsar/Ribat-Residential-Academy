@@ -4,6 +4,7 @@ import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { MORE_LINKS, NAV_LINKS } from '../data/academyData';
 import { RibatArchMark } from './RibatMotifs';
 import { useIntroReady } from '../lib/loader';
+import { scrollToTarget } from '../lib/hooks';
 
 /** Crest + wordmark lockup for dark backgrounds. */
 const Brand: React.FC = () => (
@@ -32,6 +33,24 @@ export const Navbar: React.FC = () => {
     const next = y > 12;
     setScrolled((prev) => (prev === next ? prev : next));
   });
+
+  /**
+   * Mobile menu links: close the menu first, then scroll once the panel has
+   * collapsed. Scrolling in the same tick as the close gets cancelled on iOS
+   * Safari (the smooth scroll is interrupted by the re-render/layout change).
+   */
+  const goTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    e.stopPropagation();
+    e.nativeEvent.stopImmediatePropagation();
+    setOpen(false);
+    window.setTimeout(() => {
+      const el = document.querySelector(href) as HTMLElement | null;
+      if (!el) return;
+      scrollToTarget(el);
+      if (history.replaceState) history.replaceState(null, '', href);
+    }, 320);
+  };
 
   useEffect(() => {
 
@@ -94,7 +113,7 @@ export const Navbar: React.FC = () => {
         <div className="flex items-center gap-2">
           <a
             href="#admissions"
-            className="group hidden items-center gap-1.5 rounded-full bg-lime px-5 py-2.5 text-[14px] font-semibold text-emerald-deep transition-[background-color,transform] duration-200 hover:scale-[1.03] hover:bg-white sm:inline-flex"
+            className="group hidden items-center gap-1.5 rounded-full bg-leaf px-5 py-2.5 text-[14px] font-semibold text-white transition-[background-color,color,transform] duration-200 hover:scale-[1.03] hover:bg-white hover:text-emerald-deep sm:inline-flex"
           >
             Apply now
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -126,7 +145,7 @@ export const Navbar: React.FC = () => {
                 <motion.a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setOpen(false)}
+                  onClick={(e) => goTo(e, link.href)}
                   initial={{ opacity: 0, x: -12 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.04 * i + 0.05 }}
@@ -140,8 +159,8 @@ export const Navbar: React.FC = () => {
               ))}
               <a
                 href="#admissions"
-                onClick={() => setOpen(false)}
-                className="mt-5 flex items-center justify-center gap-1.5 rounded-full bg-lime px-4 py-3.5 text-[16px] font-semibold text-emerald-deep"
+                onClick={(e) => goTo(e, '#admissions')}
+                className="mt-5 flex items-center justify-center gap-1.5 rounded-full bg-leaf px-4 py-3.5 text-[16px] font-semibold text-white"
               >
                 Apply now <ArrowUpRight className="h-4 w-4" />
               </a>

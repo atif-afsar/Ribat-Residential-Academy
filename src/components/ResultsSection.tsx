@@ -21,6 +21,7 @@ import { RevealText } from './ui/RevealText';
 import { useMediaQuery } from '../lib/hooks';
 import { CountUp } from './ui/CountUp';
 import { Img } from './ui/Img';
+import { GravityBanner, GravityToast } from './GravityHighlight';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -30,8 +31,8 @@ const HIGHLIGHTS = [
   { prefix: '', value: 99.67, decimals: 2, suffix: '', label: 'Top JEE Main percentile' },
 ];
 
-/** Brochure colours: lime circles, red JEE banner, deep green NEET banner. */
-const LIME = '#a6ce38';
+/** Result colours: medium-dark green (was light lime), red JEE banner, deep green NEET banner. */
+const LEAF = '#2d7a4f';
 const JEE_RED = '#ed1c24';
 const NEET_GREEN = '#0b5130';
 
@@ -83,25 +84,24 @@ function TopperCard({ t, index }: { t: Topper; index: number }) {
       <article className="flex h-full flex-col overflow-hidden rounded-[24px] bg-white text-ink shadow-[0_40px_70px_-40px_rgba(0,0,0,0.7)] sm:flex-row lg:flex-col">
         <div
           className="flex items-center gap-4 p-5 sm:w-[46%] sm:shrink-0 lg:w-auto lg:justify-center lg:gap-8"
-          style={{ background: lime ? LIME : NEET_GREEN }}
+          style={{ background: lime ? LEAF : NEET_GREEN }}
         >
           <div className="w-[104px] shrink-0 sm:w-[118px]">
             <AchieverPhoto src={t.photo} alt={`${t.name}, ${t.exam} — ${t.score} ${t.scoreLabel.toLowerCase()}`} size={456} />
           </div>
           <div className="min-w-0 text-center">
-            {!lime && <p className="text-[13px] font-bold tracking-wide text-white uppercase">{t.scoreLabel}</p>}
+            <p className="text-[13px] font-bold tracking-wide text-white uppercase">{t.scoreLabel}</p>
             <p
               className="font-display text-[30px] leading-none font-extrabold tracking-tight sm:text-[34px]"
-              style={{ color: lime ? JEE_RED : '#f8c51c' }}
+              style={{ color: '#f8c51c' }}
             >
               {t.score}
             </p>
-            {lime && <p className="mt-0.5 text-[15px] font-extrabold tracking-wide text-ink uppercase">{t.scoreLabel}</p>}
             {t.rank && <p className="mt-1 font-display text-[22px] leading-none font-extrabold text-white">{t.rank}</p>}
-            <p className={`mt-2 inline-block px-2 py-0.5 text-[12.5px] font-bold uppercase ${lime ? 'bg-white text-ink' : 'bg-white text-[#0b5130]'}`}>
+            <p className={`mt-2 inline-block px-2 py-0.5 text-[12.5px] font-bold uppercase bg-white text-[#0b5130]`}>
               {t.name}
             </p>
-            <p className={`mt-1.5 text-[11.5px] font-semibold ${lime ? 'text-ink' : 'text-white/85'}`}>Roll No. {t.roll}</p>
+            <p className={`mt-1.5 text-[11.5px] font-semibold text-white/85`}>Roll No. {t.roll}</p>
           </div>
         </div>
         <blockquote className="relative m-3 flex-1 rounded-[16px] border-2 border-dotted border-[#0b5130]/35 p-4 sm:p-5">
@@ -200,8 +200,8 @@ function LegacyCard({ title, years, accent }: { title: string; years: LegacyYear
       </h3>
       <div className="mt-4 space-y-3">
         {years.map((y) => (
-          <div key={y.year} className="rounded-[16px]" style={{ boxShadow: `inset 0 0 0 1.5px ${LIME}` }}>
-            <p className="-mt-px inline-block rounded-br-[12px] rounded-tl-[15px] px-3 py-1 text-[13px] font-bold text-ink" style={{ background: LIME }}>
+          <div key={y.year} className="rounded-[16px]" style={{ boxShadow: `inset 0 0 0 1.5px ${LEAF}` }}>
+            <p className="-mt-px inline-block rounded-br-[12px] rounded-tl-[15px] px-3 py-1 text-[13px] font-bold text-white" style={{ background: LEAF }}>
               {title.includes('NEET') ? `NEET (UG) ${y.year}` : `JEE (Mains + Adv.) ${y.year}`}
             </p>
             <ul className="grid gap-x-5 gap-y-1.5 px-4 pt-2 pb-3.5 sm:grid-cols-2">
@@ -374,7 +374,7 @@ export const ResultsSection: React.FC = () => (
     <div className="relative mx-auto max-w-[1240px] px-4 sm:px-8">
       <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <div>
-          <p className="eyebrow text-gold">Results · Gravity</p>
+          <p className="eyebrow text-gold">Results · <span className="rounded-full bg-gold px-2 py-0.5 text-emerald-deep">Gravity Classes</span></p>
           <RevealText
             className="display mt-4 text-[2.4rem] text-white sm:text-5xl lg:text-[3.6rem]"
             segments={['Ranks that speak\n', { text: 'for themselves.', className: 'text-white/40' }]}
@@ -387,10 +387,13 @@ export const ResultsSection: React.FC = () => (
           transition={{ delay: 0.3, duration: 0.8 }}
           className="max-w-[40ch] text-[16px] leading-relaxed text-white/70 sm:text-[17px]"
         >
-          Ribat is a residential unit of Gravity. These scholars achieved their ranks with
-          Gravity — the same faculty and system behind Ribat's JEE &amp; NEET preparation.
+          Ribat is a residential unit of <strong className="font-semibold text-gold">Gravity Classes</strong>. These
+          scholars achieved their ranks with <strong className="font-semibold text-gold">Gravity</strong> — the same
+          faculty and system behind Ribat's JEE &amp; NEET preparation.
         </motion.p>
       </div>
+
+      <GravityBanner className="mt-10" />
 
       {/* Highlight figures */}
       <div className="mt-12 grid grid-cols-3 divide-x divide-white/10 rounded-[22px] bg-white/[0.04] ring-1 ring-white/10">
@@ -422,7 +425,7 @@ export const ResultsSection: React.FC = () => (
 
       {/* 2026 toppers in their own words */}
       <div className="mt-16 sm:mt-20">
-        <p className="eyebrow text-gold">2026 toppers · in their own words</p>
+        <p className="eyebrow text-gold">2026 toppers · Gravity Classes · in their own words</p>
         <h3 className="mt-3 font-display text-[26px] leading-tight font-semibold tracking-tight sm:text-[34px]">
           JEE Main &amp; NEET 2026
         </h3>
@@ -492,5 +495,6 @@ export const ResultsSection: React.FC = () => (
         Residential Academy brochure
       </p>
     </div>
+    <GravityToast targetId="results" />
   </section>
 );

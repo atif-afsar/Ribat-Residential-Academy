@@ -28,8 +28,8 @@ import { Img } from './ui/Img';
 type T = { icon?: React.FC<{ className?: string }>; src?: string; tone: string };
 
 const TONES = [
-  'bg-emerald text-lime',
-  'bg-lime text-ink',
+  'bg-emerald text-gold',
+  'bg-leaf text-white',
   'bg-maroon text-white',
   'bg-cream text-maroon',
   'bg-ink text-gold',

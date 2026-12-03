@@ -12,7 +12,7 @@ const AROUND: Tile[] = [
   { src: IMG.library },
   { icon: Moon, tone: 'bg-emerald text-gold', label: 'Salah' },
   { src: IMG.foundation },
-  { icon: PhoneOff, tone: 'bg-lime text-ink', label: '0 mobile' },
+  { icon: PhoneOff, tone: 'bg-leaf text-white', label: '0 mobile' },
   { src: IMG.girls },
   { src: IMG.target },
   { icon: Building2, tone: 'bg-cream text-maroon', label: 'Hostels' },
@@ -21,7 +21,7 @@ const AROUND: Tile[] = [
   { src: IMG.counselling },
   { icon: HeartHandshake, tone: 'bg-gold text-emerald', label: 'Tarbiyah' },
   { src: IMG.campusLife },
-  { icon: Sparkles, tone: 'bg-ink text-lime', label: 'Gravity' },
+  { icon: Sparkles, tone: 'bg-ink text-gold', label: 'Gravity' },
   { src: IMG.library },
 ];
 
@@ -108,7 +108,7 @@ export const CampusZoomSection: React.FC = () => {
                     style={{ opacity: labelOpacity, y: labelY }}
                     className="absolute inset-x-1.5 bottom-1.5 z-30 flex items-center gap-1.5 rounded-[10px] bg-white/95 p-1.5 sm:inset-x-2 sm:bottom-2 sm:p-2"
                   >
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-emerald text-lime">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-emerald text-gold">
                       <MapPin className="h-3.5 w-3.5" />
                     </span>
                     <span className="min-w-0 leading-tight">

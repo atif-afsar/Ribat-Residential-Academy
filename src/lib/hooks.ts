@@ -95,6 +95,7 @@ export function useSmoothScroll() {
 /** In-page "#section" links glide smoothly (offset for the fixed navbar). */
 function attachAnchorLinks() {
   const onClick = (e: MouseEvent) => {
+    if (e.defaultPrevented) return; // a component already handled this link
     const a = (e.target as HTMLElement).closest('a[href^="#"]') as HTMLAnchorElement | null;
     if (!a) return;
     const id = a.getAttribute('href')!;

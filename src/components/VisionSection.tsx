@@ -25,7 +25,7 @@ const TABS: Record<'Taleem' | 'Tarbiyah', Tile[]> = {
   Taleem: [
     { label: 'Concept classes', src: IMG.foundation },
     { label: 'Daily practice', src: IMG.jeeNeet },
-    { label: 'NTA-pattern tests', icon: ClipboardCheck, tone: 'bg-lime text-ink' },
+    { label: 'NTA-pattern tests', icon: ClipboardCheck, tone: 'bg-leaf text-white' },
     { label: 'Rank focus', src: IMG.target },
     { label: 'ACN schooling', src: IMG.studyPair },
     { label: 'Library hours', src: IMG.library },

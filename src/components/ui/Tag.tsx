@@ -9,7 +9,7 @@ const TONES: Record<Tone, string> = {
   emerald: 'bg-emerald-soft text-white',
   maroon: 'bg-maroon text-white',
   ink: 'bg-ink text-white',
-  lime: 'bg-lime text-ink',
+  lime: 'bg-leaf text-white',
 };
 
 const TAILS: Record<Tone, string> = {
@@ -17,7 +17,7 @@ const TAILS: Record<Tone, string> = {
   emerald: 'border-t-emerald-soft',
   maroon: 'border-t-maroon',
   ink: 'border-t-ink',
-  lime: 'border-t-lime',
+  lime: 'border-t-leaf',
 };
 
 interface TagProps {

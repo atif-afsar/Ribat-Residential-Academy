@@ -19,6 +19,7 @@ import { Footer } from './components/Footer';
 import { ResultsSection } from './components/ResultsSection';
 import { FacultySection } from './components/FacultySection';
 import { ContactDock } from './components/ContactDock';
+import { VERSES, VerseBand } from './components/KnowledgeVerses';
 
 export function App() {
   useSmoothScroll();
@@ -38,16 +39,20 @@ export function App() {
         <SchoolingSection />
         <GatewaySection />
         <TrustedSection />
+        <VerseBand verse={VERSES.yarfaillah} />
         <ResultsSection />
         <StatementSection />
         <VisionSection />
+        <VerseBand verse={VERSES.halYastawi} tone="dark" />
         <FacultySection />
         <CommunitySection />
         <FeaturesSection />
         <RhythmSection />
+        <VerseBand verse={VERSES.yakhshaAllah} />
         <CampusZoomSection />
         <ProgramsSection onSelect={selectProgram} />
         <BandSection />
+        <VerseBand verse={VERSES.zidniIlma} tone="dark" />
         <AdmissionsSection selectedProgramId={programId} />
       </main>
       <Footer />

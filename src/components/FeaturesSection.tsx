@@ -70,7 +70,7 @@ function ZeroPhone() {
           transition={{ delay: 1.45, type: 'spring', stiffness: 200, damping: 14 }}
           className="absolute inset-0 flex flex-col items-center justify-center text-center"
         >
-          <span className="text-[72px] leading-none font-display font-semibold tracking-tighter text-lime">0</span>
+          <span className="text-[72px] leading-none font-display font-semibold tracking-tighter text-gold">0</span>
           <span className="mt-1 text-[13px] font-semibold text-white">Mobile use allowed</span>
           <span className="mt-1 px-4 text-[11.5px] leading-snug text-white/50">Phones stay home. Focus stays here.</span>
         </motion.div>
@@ -174,7 +174,7 @@ export const FeaturesSection: React.FC = () => {
                   viewport={{ once: true }}
                   transition={{ type: 'spring', stiffness: 60, damping: 14, delay: 0.3 }}
                 >
-                  <span className="text-[44px] leading-none font-display font-semibold tracking-tighter text-lime">B</span>
+                  <span className="text-[44px] leading-none font-display font-semibold tracking-tighter text-gold">B</span>
                   <span className="eyebrow mt-2 text-white/70">Boys' block</span>
                 </motion.div>
                 <motion.div

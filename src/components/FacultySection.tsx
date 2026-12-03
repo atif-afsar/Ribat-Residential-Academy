@@ -20,7 +20,7 @@ const SUBJECT_TONE: Record<FacultyMember['subject'], string> = {
   Physics: 'bg-emerald text-gold',
   Chemistry: 'bg-maroon text-white',
   Biology: 'bg-[#5d8a1e] text-white',
-  Mathematics: 'bg-ink text-lime',
+  Mathematics: 'bg-ink text-gold',
 };
 
 function AirChips({ results, light }: { results: NonNullable<BoardMember['results']>; light?: boolean }) {

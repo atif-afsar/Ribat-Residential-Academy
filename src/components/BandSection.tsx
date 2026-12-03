@@ -36,7 +36,7 @@ export const BandSection: React.FC = () => {
 
   return (
     <section className="mx-auto max-w-[1240px] px-4 py-10 sm:px-8" aria-label="Ribat values">
-      <div className="relative overflow-hidden rounded-[26px] bg-lime">
+      <div className="relative overflow-hidden rounded-[26px] bg-leaf text-white">
         <Marquee duration={36} mask={false} className="pt-6 sm:pt-8">
           {PHRASES.map((p) => (
             <span key={p.text} className="flex items-center whitespace-nowrap">

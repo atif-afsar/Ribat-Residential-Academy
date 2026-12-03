@@ -53,19 +53,19 @@ export const ProgramsSection: React.FC<Props> = ({ onSelect }) => {
               <div className="flex items-start justify-between">
                 <span className={`text-[14px] font-semibold ${featured ? 'text-white/70' : 'text-muted'}`}>{p.grades}</span>
                 {featured && (
-                  <span className="rounded-full bg-lime px-2 py-0.5 text-[11.5px] font-bold text-ink">JEE · NEET</span>
+                  <span className="rounded-full bg-leaf px-2 py-0.5 text-[11.5px] font-bold text-white">JEE · NEET</span>
                 )}
               </div>
               <div className="mt-3 flex items-start">
                 <span className="font-display text-[64px] leading-[0.9] font-semibold tracking-tighter">{p.years}</span>
-                <span className={`mt-1.5 ml-1 text-[15px] font-semibold ${featured ? 'text-lime' : 'text-muted'}`}>{p.unit}</span>
+                <span className={`mt-1.5 ml-1 text-[15px] font-semibold ${featured ? 'text-gold' : 'text-muted'}`}>{p.unit}</span>
               </div>
               <p className="mt-3 font-display text-[18px] font-semibold">{p.label}</p>
               <p className={`text-[14px] ${featured ? 'text-white/70' : 'text-muted'}`}>{p.track}</p>
               <ul className={`mt-4 space-y-1.5 border-t pt-4 ${featured ? 'border-white/15' : 'border-line'}`}>
                 {p.points.map((pt) => (
                   <li key={pt} className="flex items-center gap-1.5 text-[15px]">
-                    <Check className={`h-3.5 w-3.5 shrink-0 ${featured ? 'text-lime' : 'text-emerald-soft'}`} />
+                    <Check className={`h-3.5 w-3.5 shrink-0 ${featured ? 'text-gold' : 'text-emerald-soft'}`} />
                     {pt}
                   </li>
                 ))}
@@ -75,7 +75,7 @@ export const ProgramsSection: React.FC<Props> = ({ onSelect }) => {
                 type="button"
                 onClick={() => onSelect(p.id)}
                 className={`mt-4 inline-flex items-center justify-center gap-1 rounded-full px-4 py-2 text-[14px] font-semibold transition-colors ${
-                  featured ? 'bg-white text-ink hover:bg-lime' : 'bg-ink text-white hover:bg-emerald'
+                  featured ? 'bg-white text-ink hover:bg-leaf hover:text-white' : 'bg-ink text-white hover:bg-emerald'
                 }`}
               >
                 Apply now <ArrowUpRight className="h-3.5 w-3.5" />

@@ -130,7 +130,7 @@ export const StatementSection: React.FC = () => {
                 return (
                   <React.Fragment key={pi}>
                     <Word progress={scrollYProgress} range={r} className="mx-[0.12em] translate-y-[0.08em] align-middle">
-                      <span className="inline-flex h-[1em] w-[1em] items-center justify-center rounded-[0.25em] bg-ink text-lime">
+                      <span className="inline-flex h-[1em] w-[1em] items-center justify-center rounded-[0.25em] bg-ink text-gold">
                         {piece.icon}
                       </span>
                     </Word>{' '}
