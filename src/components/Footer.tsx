@@ -57,6 +57,7 @@ export const Footer: React.FC = () => (
             <li><a href="#vision" className={linkCls}>Our vision</a></li>
             <li><a href="#features" className={linkCls}>Key features</a></li>
             <li><a href="#rhythm" className={linkCls}>Salah timetable</a></li>
+            <li><a href="#faq" className={linkCls}>FAQ</a></li>
             <li>
               <a href="#admissions" className={`${linkCls} inline-flex items-center gap-1.5`}>
                 Admissions

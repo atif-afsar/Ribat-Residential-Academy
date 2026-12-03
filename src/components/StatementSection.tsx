@@ -93,7 +93,7 @@ function StackCard({
           </div>
         </div>
       ) : (
-        <Img sizes="240px" src={card.src} alt="" className="h-full w-full object-cover" />
+        <Img sizes="240px" src={card.src} alt="Ribat Residential Academy students — JEE & NEET residential program" className="h-full w-full object-cover" />
       )}
     </motion.div>
   );

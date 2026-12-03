@@ -19,6 +19,7 @@ import { Footer } from './components/Footer';
 import { ResultsSection } from './components/ResultsSection';
 import { FacultySection } from './components/FacultySection';
 import { ContactDock } from './components/ContactDock';
+import { FaqSection } from './components/FaqSection';
 import { VERSES, VerseBand } from './components/KnowledgeVerses';
 
 export function App() {
@@ -54,6 +55,7 @@ export function App() {
         <BandSection />
         <VerseBand verse={VERSES.zidniIlma} tone="dark" />
         <AdmissionsSection selectedProgramId={programId} />
+        <FaqSection />
       </main>
       <Footer />
       <ContactDock />

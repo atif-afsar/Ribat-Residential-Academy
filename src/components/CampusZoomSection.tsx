@@ -39,7 +39,7 @@ function OuterTile({ tile, dist, progress }: { tile: Tile; dist: number; progres
       className="relative h-full w-full overflow-hidden rounded-[14px] shadow-[0_14px_30px_-16px_rgba(0,0,0,0.45)] sm:rounded-[18px]"
     >
       {tile.src ? (
-        <Img sizes="240px" src={tile.src} alt="" className="h-full w-full object-cover" />
+        <Img sizes="240px" src={tile.src} alt="Students at Ribat Residential Academy campus, Aligarh" className="h-full w-full object-cover" />
       ) : (
         <div className={`flex h-full w-full flex-col items-center justify-center gap-2 ${tile.tone}`}>
           {tile.icon && <tile.icon className="h-[32%] w-[32%]" />}

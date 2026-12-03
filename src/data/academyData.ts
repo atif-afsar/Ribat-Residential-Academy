@@ -50,6 +50,7 @@ export const NAV_LINKS = [
 export const MORE_LINKS = [
   { label: 'Schooling', href: '#schooling' },
   { label: 'Campus life', href: '#features' },
+  { label: 'FAQ', href: '#faq' },
 ] as const;
 
 export interface Program {
@@ -103,6 +104,49 @@ export const KEY_FEATURES = [
   'Complete care of Tarbiyah and Morals Mentorship',
   'Salah Integrated Timetable',
 ] as const;
+
+/**
+ * FAQ — written around what parents actually search for. Shown on the page
+ * and emitted as FAQPage structured data. Keep answers factual.
+ */
+export const FAQS: { q: string; a: string }[] = [
+  {
+    q: 'Which is the best residential program for JEE and NEET in India?',
+    a: "Ribat Residential Academy in Aligarh offers one of India's best residential programs for JEE and NEET. It is the residential unit of Gravity Classes, Aligarh — whose students have secured AIR 3 in JEE Advanced and 715/720 in NEET — and combines expert JEE / NEET coaching, schooling at ACN International School, separate boys' and girls' hostels and a Salah-integrated daily timetable built on Taleem and Tarbiyah.",
+  },
+  {
+    q: 'What is Ribat Residential Academy?',
+    a: 'Ribat Residential Academy is a residential JEE and NEET academy in Aligarh, Uttar Pradesh, and a residential unit of Gravity Classes. Students live on campus, study with the Gravity faculty, attend school at ACN International School and follow a disciplined routine focused on academic excellence and moral upbringing (Tarbiyah).',
+  },
+  {
+    q: 'Where is Ribat Residential Academy located?',
+    a: 'Ribat Residential Academy is located at ACN City, New Kasimpur Power House Colony Road, Saatha, Aligarh, Uttar Pradesh 202127, India.',
+  },
+  {
+    q: 'Which residential programs does Ribat offer for JEE and NEET?',
+    a: 'Ribat offers three residential programs: a 4-Year Program for Classes 9th to 12th (early foundation to JEE / NEET), a 2-Year Program for Classes 11th to 12th (integrated JEE / NEET with board classes), and a 1-Year Program for 12th-passed students (an intensive, rank-focused year).',
+  },
+  {
+    q: 'What are the results of Ribat and Gravity Classes in JEE and NEET?',
+    a: 'Students of Gravity Classes, Aligarh — the institute behind Ribat — have achieved AIR 3, AIR 7 and AIR 40 in JEE Advanced, up to 99.67 percentile in JEE Main and up to 715/720 in NEET. In 2024, 618 students got NITs / IITs, and in 2025, 206 students got government medical colleges.',
+  },
+  {
+    q: 'Is there a separate hostel for girls at Ribat Residential Academy?',
+    a: "Yes. Ribat has separate boys' and girls' hostels and separate boys' and girls' academics, with complete care of Tarbiyah and moral mentorship for every student.",
+  },
+  {
+    q: 'Is schooling included in the Ribat residential program?',
+    a: 'Yes. In the 4-Year and 2-Year programs, students attend board classes at ACN International School while preparing for JEE / NEET with Gravity, on one synchronised timetable.',
+  },
+  {
+    q: 'Are mobile phones allowed at Ribat?',
+    a: 'No. Ribat follows a zero-mobile policy so that students stay focused on their studies, Salah and character building.',
+  },
+  {
+    q: 'How do I apply for admission to Ribat Residential Academy?',
+    a: 'Fill in the admission enquiry form on this website, call +91 86799 00256, or message us on WhatsApp. Our team will guide you on programs, fees and the admission process.',
+  },
+];
 
 export interface RhythmSlot {
   id: string;

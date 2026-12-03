@@ -45,7 +45,11 @@ export const Hero: React.FC = () => {
           immediate
           delay={0.2}
           className="display mx-auto text-[2.3rem] sm:text-6xl lg:text-[4.6rem]"
-          segments={["India's best residential\nprogram for ", { text: 'JEE & NEET.', className: 'text-emerald-soft' }]}
+          segments={[
+            { text: 'Ribat Residential Academy\n', className: 'text-[0.36em] font-semibold tracking-[0.02em] text-emerald-soft' },
+            "India's best residential\nprogram for ",
+            { text: 'JEE & NEET.', className: 'text-emerald-soft' },
+          ]}
         />
       </motion.div>
 
@@ -83,7 +87,7 @@ export const Hero: React.FC = () => {
                   delay: 0.55 + Math.abs(d) * 0.09,
                 }}
               >
-                <Img sizes="240px" eager={Math.abs(d) <= 1} src={card.src} alt="" className="h-full w-full object-cover" />
+                <Img sizes="240px" eager={Math.abs(d) <= 1} src={card.src} alt={`Ribat Residential Academy, Aligarh — ${card.label}`} className="h-full w-full object-cover" />
                 <figcaption className={`absolute inset-x-2 bottom-2 translate-y-2 rounded-full bg-white/95 px-2.5 py-1 text-center text-[11.5px] leading-tight font-semibold transition-all duration-300 sm:text-[12.5px] ${d === 0 ? 'translate-y-0 opacity-100' : 'opacity-0 group-hover:translate-y-0 group-hover:opacity-100'}`}>
                   {card.label}
                 </figcaption>
