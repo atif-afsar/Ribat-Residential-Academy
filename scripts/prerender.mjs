@@ -74,6 +74,8 @@ const landingUrls = landings
     <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://ribatresidentialacademy.com/images/seo/${slug}-16x9.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ribatresidentialacademy.com/images/seo/${slug}-1x1.jpg</image:loc></image:image>
   </url>`
   )
   .join('\n');

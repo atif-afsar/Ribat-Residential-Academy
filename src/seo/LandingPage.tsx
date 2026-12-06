@@ -15,6 +15,14 @@ const NICE_DATE = '6 December 2026';
 
 const SITE = ACADEMY.site;
 
+/** Search images for a page (made by scripts/make-seo-images.py). */
+export const seoImages = (slug: string) => ({
+  wide: `/images/seo/${slug}-16x9.jpg`,
+  standard: `/images/seo/${slug}-4x3.jpg`,
+  square: `/images/seo/${slug}-1x1.jpg`,
+  og: `/images/seo/${slug}-og.jpg`,
+});
+
 function Header() {
   return (
     <header className="bg-emerald">
@@ -140,6 +148,20 @@ export const LandingPage: React.FC<{ page: Page }> = ({ page }) => {
               <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#25D366] px-6 py-3 text-[15px] font-semibold text-white">WhatsApp us</a>
             </div>
           </header>
+
+          {/* Main page image — Google uses it as the search-result thumbnail */}
+          <figure className="mt-10 overflow-hidden rounded-[22px] shadow-[0_30px_60px_-36px_rgba(11,61,42,0.55)]">
+            <img
+              src={seoImages(page.slug).wide}
+              alt={`${page.h1} — Ribat Residential Academy, Aligarh: toppers taught by Gravity Classes faculty`}
+              width={1600}
+              height={900}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              className="aspect-video w-full object-cover"
+            />
+          </figure>
 
           {/* Quick facts — answer-first summary for readers and AI overviews */}
           <section aria-labelledby="facts-h" className="mt-10 rounded-[22px] bg-cream p-5 ring-1 ring-gold/40 sm:p-7">
@@ -271,7 +293,15 @@ export function landingHead(page: Page): string {
         isPartOf: { '@id': `${SITE}/#website` },
         about: { '@id': `${SITE}/#organization` },
         breadcrumb: { '@id': `${url}#breadcrumb` },
-        primaryImageOfPage: `${SITE}/og-image.jpg`,
+        primaryImageOfPage: {
+          '@type': 'ImageObject',
+          url: SITE + seoImages(page.slug).wide,
+          width: 1600,
+          height: 900,
+          caption: page.h1,
+        },
+        image: [SITE + seoImages(page.slug).square, SITE + seoImages(page.slug).standard, SITE + seoImages(page.slug).wide],
+        thumbnailUrl: SITE + seoImages(page.slug).square,
         dateModified: ISO_DATE,
       },
       ...(ARTICLES[page.slug]
@@ -285,7 +315,7 @@ export function landingHead(page: Page): string {
               author: { '@id': `${SITE}/#organization` },
               publisher: { '@id': `${SITE}/#organization` },
               dateModified: ISO_DATE,
-              image: `${SITE}/og-image.jpg`,
+              image: [SITE + seoImages(page.slug).square, SITE + seoImages(page.slug).standard, SITE + seoImages(page.slug).wide],
               inLanguage: 'en-IN',
             },
           ]
@@ -335,11 +365,15 @@ export function landingHead(page: Page): string {
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:title" content="${esc(page.title)}" />`,
     `<meta property="og:description" content="${esc(page.description)}" />`,
-    `<meta property="og:image" content="${SITE}/og-image.jpg" />`,
+    `<link rel="preload" as="image" href="${seoImages(page.slug).wide}" fetchpriority="high" />`,
+    `<meta property="og:image" content="${SITE}${seoImages(page.slug).og}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${esc(page.h1)} — Ribat Residential Academy, Aligarh" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(page.title)}" />`,
     `<meta name="twitter:description" content="${esc(page.description)}" />`,
-    `<meta name="twitter:image" content="${SITE}/og-image.jpg" />`,
+    `<meta name="twitter:image" content="${SITE}${seoImages(page.slug).og}" />`,
     `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`,
   ].join('\n    ');
 }
