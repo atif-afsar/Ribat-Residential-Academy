@@ -24,6 +24,9 @@ export const ACADEMY = {
   phone: '+91 86799 00256',
   email: 'ribatresidentialacademy@gmail.com',
   hours: 'Mon – Sat · 9:00 AM – 6:00 PM',
+  instagram: 'https://www.instagram.com/ribat_residential_academy/',
+  /** Official profiles — emitted as schema.org sameAs so Google links them to the academy. */
+  sameAs: ['https://www.instagram.com/ribat_residential_academy/'],
 } as const;
 
 const WHATSAPP_MESSAGE =

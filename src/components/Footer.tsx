@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { ACADEMY, CONTACT, PROGRAMS } from '../data/academyData';
 import { WhatsAppIcon } from './ui/WhatsAppIcon';
+import { InstagramIcon } from './ui/InstagramIcon';
 import { RibatArchMark } from './RibatMotifs';
 import { LANDING_PAGES } from '../seo/landingPages';
 
@@ -83,6 +84,11 @@ export const Footer: React.FC = () => (
             <li>
               <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-medium text-[#128C4B] transition-colors hover:text-emerald">
                 <WhatsAppIcon className="h-4 w-4" /> WhatsApp us
+              </a>
+            </li>
+            <li>
+              <a href={ACADEMY.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-medium text-[#C13584] transition-colors hover:text-emerald">
+                <InstagramIcon className="h-4 w-4" /> @ribat_residential_academy
               </a>
             </li>
             <li>

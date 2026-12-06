@@ -2,6 +2,11 @@ import React from 'react';
 import { ACADEMY, CONTACT, FACULTY, GRAVITY_RESULTS, JEE_ADV_TOP, NEET_ACHIEVERS, PROGRAMS } from '../data/academyData';
 import { RibatArchMark } from '../components/RibatMotifs';
 import { LANDING_PAGES, type LandingPage as Page } from './landingPages';
+import { ARTICLES } from './articles';
+
+/** Last real content update — change this whenever the articles/pages are edited. */
+const ISO_DATE = '2026-12-06';
+const NICE_DATE = '6 December 2026';
 
 /**
  * Static keyword landing page. Rendered to HTML at build time and served
@@ -149,6 +154,20 @@ export const LandingPage: React.FC<{ page: Page }> = ({ page }) => {
             </dl>
           </section>
 
+          {ARTICLES[page.slug] && (
+            <section aria-labelledby="proof-h" className="mt-12 max-w-[72ch]">
+              <h2 id="proof-h" className="font-display text-[26px] leading-tight font-semibold tracking-tight sm:text-[32px]">
+                {ARTICLES[page.slug].h2}
+              </h2>
+              <p className="mt-2 text-[13.5px] text-muted">
+                By the {ACADEMY.name} academic team · Updated <time dateTime={ISO_DATE}>{NICE_DATE}</time>
+              </p>
+              {ARTICLES[page.slug].paras.map((p, i) => (
+                <p key={i} className="mt-4 text-[16px] leading-relaxed text-ink/85 sm:text-[17px]">{p}</p>
+              ))}
+            </section>
+          )}
+
           {page.sections.map((s) => (
             <section key={s.h2} className="mt-12">
               <h2 className="font-display text-[26px] leading-tight font-semibold tracking-tight sm:text-[32px]">{s.h2}</h2>
@@ -224,6 +243,11 @@ export const LandingPage: React.FC<{ page: Page }> = ({ page }) => {
             <a href={`mailto:${ACADEMY.email}`} className="hover:text-ink">{ACADEMY.email}</a>
           </address>
           <p className="mt-1">{ACADEMY.unitLine} · {ACADEMY.hours}</p>
+          <p className="mt-1">
+            <a href={ACADEMY.instagram} target="_blank" rel="noopener noreferrer" className="font-medium text-[#C13584] hover:text-ink">
+              Follow us on Instagram — @ribat_residential_academy
+            </a>
+          </p>
         </div>
       </footer>
     </>
@@ -248,7 +272,24 @@ export function landingHead(page: Page): string {
         about: { '@id': `${SITE}/#organization` },
         breadcrumb: { '@id': `${url}#breadcrumb` },
         primaryImageOfPage: `${SITE}/og-image.jpg`,
+        dateModified: ISO_DATE,
       },
+      ...(ARTICLES[page.slug]
+        ? [
+            {
+              '@type': 'Article',
+              '@id': `${url}#article`,
+              headline: ARTICLES[page.slug].h2,
+              about: ARTICLES[page.slug].phrase,
+              mainEntityOfPage: { '@id': `${url}#webpage` },
+              author: { '@id': `${SITE}/#organization` },
+              publisher: { '@id': `${SITE}/#organization` },
+              dateModified: ISO_DATE,
+              image: `${SITE}/og-image.jpg`,
+              inLanguage: 'en-IN',
+            },
+          ]
+        : []),
       {
         '@type': 'BreadcrumbList',
         '@id': `${url}#breadcrumb`,
@@ -271,6 +312,7 @@ export function landingHead(page: Page): string {
         image: `${SITE}/og-image.jpg`,
         telephone: '+91-86799-00256',
         email: ACADEMY.email,
+        sameAs: [...ACADEMY.sameAs],
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'ACN City, New Kasimpur Power House Colony Road, Saatha',
