@@ -4,6 +4,7 @@ import { Mail, MapPin, Phone } from 'lucide-react';
 import { ACADEMY, CONTACT, PROGRAMS } from '../data/academyData';
 import { WhatsAppIcon } from './ui/WhatsAppIcon';
 import { RibatArchMark } from './RibatMotifs';
+import { LANDING_PAGES } from '../seo/landingPages';
 
 const linkCls = 'text-[15px] text-ink/70 transition-colors hover:text-ink';
 
@@ -94,7 +95,24 @@ export const Footer: React.FC = () => (
         </div>
       </div>
 
-      <div className="mt-10 flex flex-col justify-between gap-2 border-t border-line pt-5 text-[13.5px] text-muted sm:flex-row">
+      {/* Keyword landing pages — internal links help Google find and rank them */}
+      <nav aria-label="Popular searches" className="mt-10 border-t border-line pt-6">
+        <p className="text-[15px] font-semibold">Popular searches</p>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {LANDING_PAGES.map((p) => (
+            <li key={p.slug}>
+              <a
+                href={`/${p.slug}/`}
+                className="inline-block rounded-full bg-surface px-3.5 py-1.5 text-[13.5px] text-ink/75 ring-1 ring-black/[0.06] transition-colors hover:text-ink"
+              >
+                {p.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div className="mt-8 flex flex-col justify-between gap-2 border-t border-line pt-5 text-[13.5px] text-muted sm:flex-row">
         <span>{ACADEMY.name}</span>
         <span>© {new Date().getFullYear()} All rights reserved.</span>
       </div>

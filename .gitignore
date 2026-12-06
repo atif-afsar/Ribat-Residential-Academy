@@ -1,6 +1,7 @@
 # Dependencies & build output (Vercel installs and builds these itself)
 node_modules/
 dist/
+dist-ssr/
 *.tsbuildinfo
 
 # Local env / secrets
